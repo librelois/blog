@@ -1,0 +1,94 @@
+name: Deploy Zola site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          install-dependencies: true
+
+      - name: Build local preview for resume PDF
+        run: |
+          mkdir -p /tmp/zola-preview
+          docker run --rm \
+            -u "$(id -u):$(id -g)" \
+            -v "$PWD":/workspace \
+            -v /tmp/zola-preview:/out \
+            -w /workspace \
+            ghcr.io/getzola/zola:v0.22.1 \
+            build --base-url http://127.0.0.1:8080 --output-dir /out/public --force
+
+      - name: Serve local preview
+        run: |
+          python3 -m http.server 8080 --directory /tmp/zola-preview/public </dev/null >/tmp/zola-preview.log 2>&1 &
+          echo "$!" > /tmp/zola-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:8080/resume/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Local preview did not become ready in time" >&2
+          cat /tmp/zola-preview.log >&2 || true
+          exit 1
+
+      - name: Generate resume PDF
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: scripts/generate-resume-pdf.sh http://127.0.0.1:8080/resume/ static/files/resume.pdf
+
+      - name: Stop local preview
+        if: always()
+        run: |
+          if [ -f /tmp/zola-preview.pid ]; then
+            kill "$(cat /tmp/zola-preview.pid)" || true
+          fi
+          rm -rf /tmp/zola-preview /tmp/zola-preview.pid /tmp/zola-preview.log
+
+      - name: Build Zola site and upload artifact
+        uses: getzola/github-pages@066755243e69f508fd1a74739fbf1a65f656c790
+        with:
+          zola_version: v0.22.1
+          check_links: true
+          check_flags: --skip-external-links
+          build_flags: --base-url "${{ steps.pages.outputs.base_url }}"
+
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

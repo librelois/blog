@@ -1,0 +1,34 @@
+base_url = "https://librelois.github.io/blog"
+title = "Eloïs's Blog"
+description = "Resume, notes, and technical articles."
+author = "Eloïs SANCHEZ"
+default_language = "en"
+compile_sass = true
+minify_html = true
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+build_search_index = false
+
+[markdown]
+external_links_target_blank = true
+external_links_no_referrer = true
+external_links_no_follow = false
+smart_punctuation = true
+insert_anchor_links = "heading"
+github_alerts = true
+
+[markdown.highlighting]
+style = "inline"
+theme = "github-light"
+
+[extra]
+name = "Eloïs SANCHEZ"
+headline = "Principal Blockchain Engineer & Protocol Architect"
+bio = "Welcome to my technical blog. I am a software developer passionate about technology, engineering, AI, decentralization, economics, and many more things!"
+location = "Toulouse, France"
+github_url = "https://github.com/librelois"
+linkedin_url = "https://www.linkedin.com/in/librelois/"
+email = "c@elo.tf"
+content_license_name = "CC BY-SA 4.0"
+content_license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
+copyright = "© Eloïs SANCHEZ 2026-present"

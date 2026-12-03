@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ config.default_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  {% if current_url %}
+  <link rel="canonical" href="{{ current_url | safe }}">
+  {% endif %}
+  <script>
+    (() => {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("theme");
+      } catch (_) {}
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = savedTheme || systemTheme;
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ get_url(path='site.css') | safe }}">
+  {% if config.generate_feeds %}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') | safe }}">
+  {% endif %}
+  <script src="{{ get_url(path='theme-toggle.js') | safe }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="{{ get_url(path='@/_index.md') | safe }}">{{ config.title }}</a>
+    <div class="header-tools">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ get_url(path='@/articles/_index.md') | safe }}">Articles</a>
+        <a href="{{ get_url(path='@/resume.md') | safe }}">Resume</a>
+        {% if config.generate_feeds %}
+        <a href="{{ get_url(path='atom.xml') | safe }}">Feed</a>
+        {% endif %}
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <span class="theme-toggle-icon sun-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-icon moon-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-thumb" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-license">
+      {% if config.extra.content_license_url %}
+      <a href="{{ config.extra.content_license_url }}" rel="noopener noreferrer">{{ config.extra.content_license_name }}</a>
+      {% endif %}
+    </div>
+    <div class="footer-copyright">
+      {{ config.extra.copyright }}
+    </div>
+    <div class="footer-links">
+      {% if config.extra.email %}
+      <a href="mailto:{{ config.extra.email }}">Mail</a>
+      {% endif %}
+      {% if config.extra.github_url %}
+      <a href="{{ config.extra.github_url }}" rel="noopener noreferrer">GitHub</a>
+      {% endif %}
+      {% if config.extra.linkedin_url %}
+      <a href="{{ config.extra.linkedin_url }}" rel="noopener noreferrer">LinkedIn</a>
+      {% endif %}
+    </div>
+  </footer>
+</body>
+</html>

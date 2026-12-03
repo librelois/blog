@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} - {{ config.extra.name }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block content %}
+<article class="resume-page">
+  <div class="resume-toolbar">
+    <a class="button primary" href="{{ get_url(path='files/resume.pdf') | safe }}" download>Download PDF</a>
+  </div>
+
+  <section class="resume-hero">
+    <img class="resume-photo" src="{{ get_url(path='images/portrait.png') | safe }}" alt="Portrait of Eloïs SANCHEZ">
+    <div class="resume-title">
+      <h1>Eloïs SANCHEZ</h1>
+      <p>Principal Blockchain Engineer<br><span>Rust · EVM Execution · Blockchain Infrastructure</span></p>
+    </div>
+    <dl class="resume-contact">
+      <div><dt>Location</dt><dd>Toulouse, France</dd></div>
+      <div><dt>Mail</dt><dd><a href="mailto:c@elo.tf">c@elo.tf</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/librelois">github.com/librelois</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/librelois/">linkedin.com/in/librelois</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="resume-band resume-summary">
+    <h2>Professional Summary</h2>
+    <div>
+      <p><strong>Principal Blockchain Engineer</strong> with 10+ years of blockchain engineering experience, including five years building and operating Moonbeam's <strong>Ethereum-compatible execution layer</strong> in Rust. Deep experience with <strong>EVM internals</strong>, the <strong>transaction lifecycle</strong>, Frontier, gas metering and optimization, mempool behavior, transaction ordering, Geth-compatible tracing, RPC, precompiles, nodes, and indexing infrastructure. Technical owner for production protocol changes, performance, debugging, architecture reviews, and delivery with the Moonbeam Foundation.</p>
+    </div>
+  </section>
+
+  <section class="resume-band">
+    <h2>Technical skills</h2>
+    <div>
+      <ul class="resume-inline-list">
+        <li><strong>Programming:</strong> Rust (daily since 2017), TypeScript/Node.js, Java, SQL, WASM; Solidity interoperability through EVM precompiles and compatibility work</li>
+        <li><strong>Ethereum &amp; EVM:</strong> EVM internals, transaction lifecycle, Frontier, RPC, nodes, indexing, precompiles, gas, tracing, mempool, transaction ordering</li>
+        <li><strong>Production systems:</strong> debugging, monitoring, performance analysis, code review, GitLab CI/CD, GitHub Actions, Docker, Linux</li>
+        <li><strong>Protocol engineering:</strong> Polkadot SDK, runtime resource accounting, proof size constraints, incentives, Merkle proofs, on-chain verification</li>
+        <li><strong>DeFi domain:</strong> execution-layer requirements for DeFi smart contracts; familiarity with lending, borrowing, AMMs, and yield-tokenization protocols, including Pendle and similar protocols</li>
+        <li><strong>Spoken languages:</strong> French (native), English (professional working proficiency)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="resume-section resume-experience">
+    <h2>Professional Experience</h2>
+    <div class="resume-stack">
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>Principal Blockchain Developer &amp; DevOps</h3>
+            <p><strong>Moonsong Labs</strong> (web3 engineering services)</p>
+          </div>
+          <time>July 2023 - Present</time>
+        </header>
+        <ul>
+          <li><strong>Production ownership:</strong> primary technical contact for the Moonbeam Foundation on core protocol work. Own technical direction, architecture and code reviews, prioritization, production debugging, performance investigations, and delivery with engineering management.</li>
+          <li><strong>EVM execution and gas:</strong> redesigned Moonbeam's gasometer as a multidimensional model covering execution gas and proof size costs across the Ethereum transaction lifecycle. The model protects block validity under Polkadot's hard proof size limits while keeping gas accounting predictable for smart contracts.</li>
+          <li><strong>Geth-compatible tracing and RPC:</strong> led Moonbeam's full EVM tracing implementation across <code>debug_*</code> and <code>trace_*</code> methods. Reached <strong>100% compatibility with Geth tracing APIs</strong>, allowing Ethereum debuggers, indexers, RPC providers, and node operators to integrate without Moonbeam-specific behavior.</li>
+          <li><strong>DeFi integration:</strong> adapted protocol execution and performance for DeFi projects running on Moonbeam. Translated smart-contract requirements into improvements to gas optimization, RPC, tracing, and Ethereum compatibility.</li>
+          <li><strong>Technical leadership:</strong> onboarded and coached three engineers, including supporting one Senior Engineer's progression to Staff Engineer. Led design reviews and contributed protocol changes upstream to the Polkadot SDK.</li>
+          <li><strong>Additional protocol design:</strong> designed Tanssi's shared-collator reward system and the StorageHub on-chain proof verification architecture for a W3F grant, using Merkle Forest Trees to minimize persistent state.</li>
+        </ul>
+      </article>
+
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>Blockchain Developer &amp; DevOps</h3>
+            <p><strong>PureStake</strong> (Moonbeam project)</p>
+          </div>
+          <time>July 2021 - June 2023</time>
+        </header>
+        <ul>
+          <li>Developed Moonbeam's on-chain governance and production runtime features in Rust.</li>
+          <li>Worked on Frontier and Moonbeam's EVM internals, improving gas estimation and optimization, mempool behavior, transaction ordering, and Ethereum transaction compatibility.</li>
+          <li>Built a precompile library that exposes Rust runtime code to Solidity smart contracts and makes precompile implementations safer and easier to review.</li>
+          <li>Improved node and RPC infrastructure, including upstream RPC middleware work in Substrate, and supported Ethereum tooling and indexing integrations.</li>
+          <li>Maintained CI/CD workflows for production releases, automated release notes, and repository operations.</li>
+        </ul>
+      </article>
+
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>Blockchain Developer &amp; DevOps</h3>
+            <p><strong>Duniter project</strong> (blockchain-based P2P cryptocurrency engine with Web of Trust)</p>
+          </div>
+          <time>September 2016 - June 2021</time>
+        </header>
+        <ul>
+          <li>Progressively migrated Duniter from TypeScript to Rust with Neon bindings.</li>
+          <li>Developed a node-monitoring plugin in TypeScript/Node.js and a WASM interface for replaying validation checks on blockchain documents.</li>
+          <li>Created and maintained GitLab CI/CD for the project.</li>
+        </ul>
+      </article>
+
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>Analyst Developer</h3>
+            <p><strong>Acelys Services Numériques</strong> (Montpellier, France)</p>
+          </div>
+          <time>November 2018 - May 2020</time>
+        </header>
+        <ul>
+          <li>Built and maintained Java/Angular business applications for document ingestion, invoicing, accounting, and actuarial workflows. Contributed to estimation, test campaigns, and production support.</li>
+        </ul>
+      </article>
+
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>Civic Service Volunteer</h3>
+            <p><strong>GRAPPE</strong> (environmental association network)</p>
+          </div>
+          <time>September 2015 - June 2016</time>
+        </header>
+        <ul>
+          <li>Coordinated events and communications across member associations, managed partner relationships, and researched speakers for public events.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="resume-section resume-education">
+    <h2>Education &amp; Training</h2>
+    <div class="resume-stack compact">
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>Full-stack Java/Angular Developer Training</h3>
+            <p>M2I Formation, Montpellier</p>
+          </div>
+          <time>2018</time>
+        </header>
+      </article>
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>University studies in Geosciences</h3>
+            <p>Université de Montpellier</p>
+          </div>
+          <time>2011-2015</time>
+        </header>
+      </article>
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>French Baccalaureate (Bac S), Mathematics specialization (Mention Bien)</h3>
+            <p>Lycée Jean-Monnet, Annemasse</p>
+          </div>
+          <time>2009</time>
+        </header>
+      </article>
+      <article class="resume-item">
+        <header>
+          <div>
+            <h3>Self-directed C/C++ programming</h3>
+            <p>Le Site du Zéro (now OpenClassrooms). Built a Space Invaders clone in C++.</p>
+          </div>
+          <time>2005-2008</time>
+        </header>
+      </article>
+    </div>
+  </section>
+
+</article>
+{% endblock content %}
