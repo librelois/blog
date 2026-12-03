@@ -24,7 +24,7 @@ theme = "github-light"
 [extra]
 name = "Eloïs SANCHEZ"
 headline = "Principal Blockchain Engineer & Protocol Architect"
-bio = "Welcome to my technical blog. I am a software developer passionate about technology, engineering, AI, decentralization, economics, and many more things!"
+bio = "Welcome to my technical blog. I write about technology, engineering, AI, decentralization, economics, and whatever else I want to write about."
 location = "Toulouse, France"
 github_url = "https://github.com/librelois"
 linkedin_url = "https://www.linkedin.com/in/librelois/"
